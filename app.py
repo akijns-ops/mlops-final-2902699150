@@ -14,7 +14,7 @@ class MachineData(BaseModel):
     tool_wear_min: int
 @app.get("/health")
 def health():
-    return {"status": "healthy"}
+    return {"status": "ok"}
 @app.post("/predict")
 def predict(data: MachineData):
     input_data = [[
@@ -27,6 +27,6 @@ def predict(data: MachineData):
     prediction = int(model.predict(input_data)[0])
     probability = float(model.predict_proba(input_data)[0][1])
     return {
-        "machine_failure": prediction,
+        "prediction": prediction,
         "failure_probability": probability
     }
