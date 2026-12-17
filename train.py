@@ -12,7 +12,7 @@ MODEL_PATH = BASE_DIR / 'model.joblib'
 METRICS_PATH = BASE_DIR / 'metrics.json'
 config = {
     'n_estimators': 50,
-    'max_depth': 10,
+    'max_depth': 2,
     'random_state': 42
 }
 def load_data():
